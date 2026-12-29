@@ -151,7 +151,6 @@ void app_main(void)
 
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
-    ESP_ERROR_CHECK(esp_wifi_set_band_mode(WIFI_BAND_MODE_AUTO));
 
     wifi_config_t ap_config = { 0 };
     strcpy((char *)ap_config.ap.ssid, AP_SSID);
@@ -162,11 +161,11 @@ void app_main(void)
     ap_config.ap.authmode = WIFI_AUTH_WPA2_PSK;
     ap_config.ap.pmf_cfg.capable = true;
     ap_config.ap.pmf_cfg.required = false;
-
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
-    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap_config));
-    ESP_ERROR_CHECK(esp_wifi_start());
-
+ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap_config));
+ESP_ERROR_CHECK(esp_wifi_start());
+ESP_ERROR_CHECK(esp_wifi_set_band_mode(WIFI_BAND_MODE_AUTO));
+    
     ESP_LOGI(TAG, "Connect to SSID: %s", AP_SSID);
     ESP_LOGI(TAG, "Password: %s", AP_PASS);
     ESP_LOGI(TAG, "Open http://192.168.4.1");
