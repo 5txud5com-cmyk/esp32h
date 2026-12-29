@@ -151,7 +151,6 @@ void app_main(void)
 
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
-    ESP_ERROR_CHECK(esp_wifi_set_band_mode(WIFI_BAND_MODE_AUTO));
 
     wifi_config_t ap_config = { 0 };
     strcpy((char *)ap_config.ap.ssid, AP_SSID);
